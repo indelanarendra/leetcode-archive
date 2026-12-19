@@ -1,10 +1,10 @@
 int palindrome(char*s,int left,int right);
 int countSubstrings(char* s) 
 {
-    int count = 0;
+    int count = strlen(s);
     for(int i=0;s[i]!='\0';i++)
     {
-        for(int j=i;s[j]!='\0';j++)
+        for(int j=i+1;s[j]!='\0';j++)
         {
             if(palindrome(s,i,j))
             count++;
