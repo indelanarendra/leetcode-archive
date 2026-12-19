@@ -1,22 +1,40 @@
+/**
+ * Note: The returned array must be malloced, assume caller calls free().
+ */
+
 int* findDisappearedNumbers(int* nums, int numsSize, int* returnSize)
 {
-    int i, j = 0;
-    int n = numsSize + 1;
+    int i;
+    int k;
+    int tab[100001] = {0};
+    int *total;
 
-    int *num = calloc(n, sizeof(int));
-    int *res = malloc(numsSize * sizeof(int));
-
-    for(i = 0; i < numsSize; i++)
-        num[nums[i]] = 1;
-
-    for(i = 1; i < n; i++)
+    i = 0;
+    k = 0;
+    while (i < numsSize)
     {
-        if(num[i] == 0)
-            res[j++] = i;
+        tab[nums[i]]++;
+        i++;
     }
-
-    free(num);
-
-    *returnSize = j;
-    return res;
+    i = 1;
+    while (i < numsSize + 1)
+    {
+        if (!tab[i])
+            k++;
+        i++;
+    }
+    *returnSize = k;
+    total = malloc(k * sizeof(int));
+    i = 1;
+    k = 0;
+    while (i < numsSize + 1)
+    {
+        if (!tab[i])
+        {
+            total[k] = i;
+            k++;
+        }
+        i++;
+    }
+    return (total);
 }
